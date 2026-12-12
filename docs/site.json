@@ -1,0 +1,32 @@
+{
+ "repo": "arai-sarai-data/zanryu-noyaku",
+ "title": "残留農薬の基準値、国でこんなに違う",
+ "title_en": "Pesticide Limits Around the World",
+ "short": "残留農薬の基準値、国でこんなに違う",
+ "short_en": "Pesticide Limits Around the World",
+ "tagline": "同じ農薬、同じ作物でも、残ってよい量の上限は国によって何倍も違う。各国の公式の基準値を並べました。",
+ "tagline_en": "The same pesticide on the same crop can have limits that differ many-fold between countries. Official maximum residue limits side by side.",
+ "color": "#2f9e44",
+ "hashtags": [
+  "残留農薬",
+  "食の安全"
+ ],
+ "langs": [
+  "ja",
+  "en"
+ ],
+ "search": {
+  "placeholder": "農薬名・作物名で検索",
+  "placeholder_en": "Search"
+ },
+ "about": {
+  "what": "農林水産省が輸出向けに調べている、日本・国際基準（コーデックス）・各国（米国、EU、中国、台湾など約20の国・地域）の残留農薬基準値を、作物と農薬の組み合わせごとに比べます。",
+  "method": "倍率＝最も高い国の基準値 ÷ 最も低い国の基準値（ppm、同じ農薬・同じ作物）。基準値がない国は比較に含めません。",
+  "notes": [
+   "基準値は『その量まで残ってよい』という上限で、実際の残留量ではありません。",
+   "国によって作物の区分や対象部位が違うため、近い区分どうしで照合しています。",
+   "基準値が高いことが直ちに危険を意味するわけではありません。"
+  ]
+ },
+ "contact": "arai-sarai-data@proton.me"
+}
