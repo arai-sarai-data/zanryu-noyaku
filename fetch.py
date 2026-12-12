@@ -64,7 +64,8 @@ def parse(b, crop):
             if not name or re.fullmatch(r"[\d.\-\s]+", name) or len(name) > 60:
                 continue
             vals = {c: val(df.iloc[k, j]) for c, j in cols.items()}
-            vals = {c: v for c, v in vals.items() if v is not None and 0 < v < 1000}
+            # 0.01ppm は多くの国で「個別の基準がないときの一律の値」なので、比較から除く
+            vals = {c: v for c, v in vals.items() if v is not None and 0 < v < 1000 and abs(v - 0.01) > 1e-9}
             if len(vals) >= 2:
                 out.append({"crop": crop, "pest": re.sub(r"\s+", "", name), "vals": vals})
     return out
@@ -108,7 +109,7 @@ def run():
             {"key": "hi", "label": "最も高い国（ppm）", "label_en": "Highest"}, {"key": "lo", "label": "最も低い国（ppm）", "label_en": "Lowest"},
             {"key": "jp", "label": "日本（ppm）", "label_en": "Japan (ppm)", "type": "num", "fmt": "2"}, {"key": "codex", "label": "国際基準（ppm）", "label_en": "Codex (ppm)", "type": "num", "fmt": "2"}]
     meth = ("農林水産省「輸出先国・地域の残留農薬基準値」の品目別の表から、数値の基準値が3つ以上の国・地域にある農薬と作物の組み合わせを比べました。"
-            "『一律基準』や『不検出』などの文字の基準、基準値なしは比べていません。表の基準日の値で、その後に改正されている場合があります。")
+            "『一律基準』や『不検出』などの文字の基準、基準値なし、多くの国で一律の値として使われる0.01ppmは比べていません。表の基準日の値で、その後に改正されている場合があります。")
     meth_en = "From MAFF's tables of MRLs in export destinations, pesticide-crop pairs with numeric MRLs in 3+ jurisdictions. Values as of the table's reference date."
     R = [{"id": "gap", "tab": "差が大きい", "tab_en": "Biggest gaps", "title": "同じ作物・同じ農薬で、国による基準値の差が大きいもの", "title_en": "Largest gaps between countries",
           "rows": rows, "columns": cols, "method": meth, "method_en": meth_en, "share_label": "pest", "share_value": "ratio", "trend": oc.trend(rows, "crop", 100, "件", "件")},
