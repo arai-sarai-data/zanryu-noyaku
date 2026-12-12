@@ -28,7 +28,7 @@
       <a href="#map" id="navmap" hidden data-t="nav_map">地図</a>
       <a href="#search" id="navsearch" hidden data-t="nav_search">検索</a>
       <a href="about.html" data-t="nav_about">出典・注意</a>
-      <button id="langbtn" hidden>EN</button>
+      <select id="langsel" hidden aria-label="Language"></select>
     </nav>
   </div>
 </header>
@@ -37,6 +37,7 @@
   <div class="wrap">
     <h1 id="title"></h1>
     <p class="tagline" id="tagline"></p>
+    <p class="headline" id="headline" hidden></p>
     <div class="stats" id="stats"></div>
     <p class="updated" id="updated"></p>
   </div>
@@ -73,8 +74,8 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="viz.js"></script>
 <script src="app.js"></script>
 <script src="aswk-footer.js" defer></script>
-<script src="i18n-kit.js" defer></script>
 </body>
 </html>

@@ -13,7 +13,10 @@
  ],
  "langs": [
   "ja",
-  "en"
+  "en",
+  "zh",
+  "ko",
+  "es"
  ],
  "search": {
   "placeholder": "農薬名・作物名で検索",
@@ -28,5 +31,14 @@
    "基準値が高いことが直ちに危険を意味するわけではありません。"
   ]
  },
- "contact": "arai-sarai-data@proton.me"
+ "contact": "arai-sarai-data@proton.me",
+ "title_zh": "农药残留标准，各国差距惊人",
+ "tagline_zh": "同一种农药、同一种作物，允许残留的上限在各国之间可相差许多倍。",
+ "short_zh": "农药残留标准，各国差距惊人",
+ "title_ko": "잔류농약 기준치, 나라마다 이렇게 다르다",
+ "tagline_ko": "같은 농약, 같은 작물인데도 허용 잔류량 상한이 나라마다 몇 배나 다르다.",
+ "short_ko": "잔류농약 기준치, 나라마다 이렇게 다르다",
+ "title_es": "Límites de plaguicidas: muy distintos según el país",
+ "tagline_es": "El mismo plaguicida en el mismo cultivo puede tener límites que difieren muchas veces entre países.",
+ "short_es": "Límites de plaguicidas: muy distintos según el país"
 }

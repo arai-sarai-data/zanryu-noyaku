@@ -122,7 +122,10 @@ def run():
           "columns": [{"key": "country", "label": "国・地域", "label_en": "Jurisdiction"}, {"key": "lean", "label": "ほかの国の何倍（平均）", "label_en": "x others (geo-mean)", "type": "num", "fmt": "2", "bar": True},
                       {"key": "higher", "label": "ほかより高い割合", "label_en": "Higher share", "type": "num", "fmt": "pct"},
                       {"key": "lower", "label": "ほかより低い割合", "label_en": "Lower share", "type": "num", "fmt": "pct"}, {"key": "n", "label": "比べた組み合わせ", "label_en": "Pairs", "type": "num"}]}]
+    n10 = sum(1 for r in rows if r["ratio"] >= 10)
     meta = {"data_period": "農林水産省の表の基準日時点",
+            "headline": "同じ農薬・同じ作物なのに、国によって残ってよい量の上限が10倍以上違う組み合わせが%s件。最大は%s×%sの%s倍。" % (format(n10, ","), rows[0]["pest"], rows[0]["crop"], format(round(rows[0]["ratio"]), ",")),
+            "headline_en": "%s pesticide-crop pairs have limits that differ 10x or more between countries." % format(n10, ","),
             "stats": [{"label": "比べた組み合わせ（作物×農薬）", "label_en": "Pairs", "value": len(rows), "unit": "件"},
                       {"label": "国によって10倍以上違う", "label_en": "10x or more apart", "value": sum(1 for r in rows if r["ratio"] >= 10), "unit": "件"},
                       {"label": "日本が最も緩い組み合わせ", "label_en": "Japan highest", "value": len(jp_hi), "unit": "件"}],
